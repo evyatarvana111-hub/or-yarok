@@ -298,6 +298,27 @@ a{color:inherit}
 .tz2 .qtext{font-size:25px}.tz2 .opt{font-size:20px}.tz2 .row .t1{font-size:19.5px}.tz2 .mean{font-size:24px}.tz2 .verdict span{font-size:17px}
 
 /* ---- splash ---- */
+#splash .car{overflow:visible}
+#splash .car .trd{animation:roll .2s linear infinite}
+@keyframes roll{to{transform:translateY(-7px)}}
+#splash .car .wh{transform-box:fill-box;transform-origin:50% 100%;animation:tire .2s ease-in-out infinite alternate}
+#splash .car .wr{animation-delay:.1s}
+@keyframes tire{to{transform:scaleY(.965) translateY(.3px)}}
+#splash .car .sq{transform-box:fill-box;transform-origin:50% 100%;animation:squat 1.85s cubic-bezier(.3,.7,.3,1) both}
+@keyframes squat{0%{transform:none}8%{transform:translateY(2.6px) rotate(0deg)}20%{transform:translateY(-1px)}34%{transform:translateY(.6px) rotate(-.8deg)}50%{transform:translateY(0) rotate(.6deg)}66%{transform:rotate(-.4deg)}100%{transform:none}}
+#splash .car .bob{animation:bob .17s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-.9px)}}
+#splash .car .tlg{opacity:0;animation:tglow .25s 0s 3 alternate}
+@keyframes tglow{to{opacity:1}}
+#splash .car .glint{animation:glint 1.85s ease-in both}
+@keyframes glint{60%{opacity:.22}80%{opacity:.5}100%{opacity:.22}}
+#splash .car .smk circle{transform-box:fill-box;transform-origin:center;opacity:0;animation:puff .88s ease-out infinite}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:.9}100%{opacity:0;transform:translate(-16px,12px) scale(2.4)}}
+#splash .car .dust circle{transform-box:fill-box;transform-origin:center;opacity:0;animation:dust .22s linear infinite}
+@keyframes dust{0%{opacity:.7;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(-5px,8px) scale(.4)}}
+#splash .car .dust circle:nth-child(even){animation-name:dustR}
+@keyframes dustR{0%{opacity:.7;transform:translate(0,0)}100%{opacity:0;transform:translate(5px,8px) scale(.4)}}
+
 #splash{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 70% at 50% 30%,#FFFFFF 35%,#E6F0EA);overflow:hidden;transition:opacity .32s ease,transform .32s ease}
 #splash.bye{opacity:0;transform:scale(1.04);pointer-events:none}
 #splash .road{position:absolute;inset:0;width:100%;height:100%;animation:rdout .6s 1.45s both ease-in}
@@ -452,8 +473,27 @@ button.row:hover,.prof:hover,.sfoot:hover{background:color-mix(in srgb,var(--ink
 </head>
 <body>
 
-<div id="splash" aria-label="אור ירוק"><svg class="road" viewBox="0 0 390 664" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="rf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2B3631"/><stop offset=".7" stop-color="#2B3631"/><stop offset="1" stop-color="#2B3631" stop-opacity="0"/></linearGradient><linearGradient id="ef" x1="0" y1="1" x2="0" y2="0"><stop offset=".5" stop-color="#3CC85E"/><stop offset="1" stop-color="#3CC85E" stop-opacity="0"/></linearGradient><linearGradient id="df" x1="0" y1="1" x2="0" y2="0"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M10 680Q120 420 189 210H201Q270 420 380 680Z" fill="url(#rf)"/><path d="M10 680Q120 420 189 210M380 680Q270 420 201 210" fill="none" stroke="url(#ef)" stroke-width="7"/><path class="dash" d="M195 680Q197 420 195 210" fill="none" stroke="url(#df)" stroke-width="8"/></svg><div class="glow"></div><img class="slogo" src="logo.webp" alt="אור ירוק, תיאוריה עם אביתר"><svg class="car" viewBox="0 0 150 112" aria-hidden="true"><ellipse cx="75" cy="104" rx="66" ry="7" fill="rgba(0,0,0,.25)"/><rect x="10" y="78" width="24" height="26" rx="6" fill="#141A17"/><rect x="116" y="78" width="24" height="26" rx="6" fill="#141A17"/><path d="M30 34Q34 12 52 10H98Q116 12 120 34L126 50H24Z" fill="#00704A"/><path d="M38 34Q41 18 54 17H96Q109 18 112 34Z" fill="#1C2A33"/><path d="M42 31Q45 21 56 20H70L60 31Z" fill="#ffffff" opacity=".22"/><rect x="6" y="46" width="138" height="44" rx="14" fill="#00845A"/><rect x="6" y="46" width="138" height="10" rx="5" fill="#00A36C" opacity=".6"/><rect class="tl2" x="12" y="58" width="30" height="12" rx="5" fill="#E5484D"/><rect class="tl2" x="108" y="58" width="30" height="12" rx="5" fill="#E5484D"/><rect x="54" y="62" width="42" height="14" rx="3" fill="#FFC629"/><rect x="58" y="66" width="34" height="2" fill="#3A2C00" opacity=".5"/><rect x="6" y="80" width="138" height="10" rx="5" fill="#004D33"/></svg><div class="sbar"><i></i></div></div>
-<script>setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('bye');setTimeout(()=>s.remove(),340)},3000)</script>
+<div id="splash" aria-label="אור ירוק"><svg class="road" viewBox="0 0 390 664" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="rf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2B3631"/><stop offset=".7" stop-color="#2B3631"/><stop offset="1" stop-color="#2B3631" stop-opacity="0"/></linearGradient><linearGradient id="ef" x1="0" y1="1" x2="0" y2="0"><stop offset=".5" stop-color="#3CC85E"/><stop offset="1" stop-color="#3CC85E" stop-opacity="0"/></linearGradient><linearGradient id="df" x1="0" y1="1" x2="0" y2="0"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M10 680Q120 420 189 210H201Q270 420 380 680Z" fill="url(#rf)"/><path d="M10 680Q120 420 189 210M380 680Q270 420 201 210" fill="none" stroke="url(#ef)" stroke-width="7"/><path class="dash" d="M195 680Q197 420 195 210" fill="none" stroke="url(#df)" stroke-width="8"/></svg><div class="glow"></div><img class="slogo" src="logo.webp" alt="אור ירוק, תיאוריה עם אביתר"><svg class="car" viewBox="0 0 150 112" aria-hidden="true"><defs>
+<pattern id="trd" width="26" height="7" patternUnits="userSpaceOnUse"><rect width="26" height="7" fill="#151B18"/><path d="M0 2.2h8.5l4.5 2.6 4.5-2.6H26" fill="none" stroke="#323D37" stroke-width="1.9" stroke-linejoin="round"/></pattern>
+<linearGradient id="tsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<radialGradient id="puff"><stop offset="0" stop-color="#E9EFEC" stop-opacity=".85"/><stop offset=".6" stop-color="#C9D3CE" stop-opacity=".45"/><stop offset="1" stop-color="#C9D3CE" stop-opacity="0"/></radialGradient>
+<radialGradient id="tlg"><stop offset="0" stop-color="#FF5A52" stop-opacity=".75"/><stop offset="1" stop-color="#FF5A52" stop-opacity="0"/></radialGradient>
+<clipPath id="tcl"><rect x="9" y="74" width="26" height="31" rx="7"/></clipPath><clipPath id="tcr"><rect x="115" y="74" width="26" height="31" rx="7"/></clipPath></defs>
+<ellipse class="shd" cx="75" cy="105" rx="68" ry="7.5" fill="rgba(0,0,0,.3)"/>
+<g class="dust"><circle cx="20" cy="107" r="2" fill="#7E8A84"/><circle cx="130" cy="107" r="2" fill="#7E8A84"/><circle cx="28" cy="107.5" r="1.5" fill="#7E8A84" style="animation-delay:.11s"/><circle cx="122" cy="107.5" r="1.5" fill="#7E8A84" style="animation-delay:.11s"/></g><g class="wh wl"><g clip-path="url(#tcl)"><rect class="trd" x="9" y="60" width="26" height="56" fill="url(#trd)"/><rect x="9" y="74" width="26" height="31" fill="url(#tsh)"/></g></g>
+<g class="wh wr"><g clip-path="url(#tcr)"><rect class="trd" x="115" y="60" width="26" height="56" fill="url(#trd)"/><rect x="115" y="74" width="26" height="31" fill="url(#tsh)"/></g></g>
+
+<g class="smk"><circle cx="31" cy="92" r="7" fill="url(#puff)"/><circle cx="31" cy="92" r="7" fill="url(#puff)" style="animation-delay:.22s"/><circle cx="31" cy="92" r="7" fill="url(#puff)" style="animation-delay:.44s"/><circle cx="31" cy="92" r="7" fill="url(#puff)" style="animation-delay:.66s"/></g>
+<g class="sq"><g class="bob">
+<path d="M30 34Q34 12 52 10H98Q116 12 120 34L126 50H24Z" fill="#00704A"/><path d="M38 34Q41 18 54 17H96Q109 18 112 34Z" fill="#1C2A33"/><path class="glint" d="M42 31Q45 21 56 20H70L60 31Z" fill="#ffffff" opacity=".22"/>
+<rect x="6" y="46" width="138" height="44" rx="14" fill="#00845A"/><rect x="6" y="46" width="138" height="10" rx="5" fill="#00A36C" opacity=".6"/>
+<ellipse class="tlg" cx="27" cy="64" rx="24" ry="14" fill="url(#tlg)"/><ellipse class="tlg" cx="123" cy="64" rx="24" ry="14" fill="url(#tlg)"/>
+<rect class="tl2" x="12" y="58" width="30" height="12" rx="5" fill="#E5484D"/><rect class="tl2" x="108" y="58" width="30" height="12" rx="5" fill="#E5484D"/>
+<rect x="15" y="60" width="11" height="3" rx="1.5" fill="#fff" opacity=".35"/><rect x="111" y="60" width="11" height="3" rx="1.5" fill="#fff" opacity=".35"/>
+<rect x="54" y="62" width="42" height="14" rx="3" fill="#FFC629"/><rect x="58" y="66" width="34" height="2" fill="#3A2C00" opacity=".5"/>
+<rect x="6" y="80" width="138" height="10" rx="5" fill="#004D33"/><rect x="25" y="88" width="12" height="5" rx="2.5" fill="#2A332F"/><rect x="27" y="89.3" width="8" height="2.4" rx="1.2" fill="#0B0F0D"/></g></g></svg><div class="sbar"><i></i></div></div>
+<script>setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('bye');setTimeout(()=>s.remove(),340)},3000);
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const A=[].concat(...[...document.querySelectorAll('#splash .trd,#splash .wh,#splash .dust circle')].map(e=>e.getAnimations?e.getAnimations():[]));const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1700);A.forEach(a=>a.playbackRate=.55+3.2*p*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}catch(e){}</script>
 <div id="app" dir="rtl">
   <section class="view on" id="v-home"><p class="hello" style="margin-top:40px">טוען את המאגר…</p></section>
   <section class="view" id="v-practice"></section>
