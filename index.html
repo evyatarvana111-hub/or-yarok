@@ -906,18 +906,16 @@ function aboutMeCard(){return `<div class="card me" style="margin-top:12px"><div
 
 /* ---------- onboarding ---------- */
 function onboarding(again){const o=$('#onb');let lic=S.lic||'',step=0;
- o.innerHTML=`<div class="ob ob1" id="ob0"><div class="oblogo"><img src="logo.webp" alt="אור ירוק, תיאוריה עם אביתר"></div><p style="margin-top:26px;font-size:19px">כל המאגר הרשמי, מסודר וברור</p><button class="go press" id="ob0b">בואו נתחיל</button></div>
- <div class="ob next" id="ob1"><div class="dots"><i class="on"></i><i></i></div><h2 class="obh">על מה אתם<br>נבחנים?</h2><p class="obp">נתאים לכם את השאלות מהמאגר הרשמי.</p>
+ o.innerHTML=`<div class="ob" id="ob1"><div class="dots"><i class="on"></i><i></i></div><h2 class="obh">על מה אתם<br>נבחנים?</h2><p class="obp">נתאים לכם את השאלות מהמאגר הרשמי.</p>
   ${Object.entries(LIC).map(([k,v])=>`<button class="lic press${lic==k?' on':''}" data-l="${k}"><span class="li">${I[v.ic]}</span><span><b>${v.t}</b><span>${v.s}</span></span><span class="rd">${lic==k?I.check:''}</span></button>`).join('')}
   <div class="obfoot"><button class="cta press" id="ob1b" style="margin:0">המשך</button></div></div>
  <div class="ob next" id="ob2"><div class="dots"><i></i><i class="on"></i></div><h2 class="obh">איך לקרוא לכם?</h2><p class="obp">כדי שנוכל לברך אתכם כשאתם חוזרים לתרגל.</p>
   <input class="field" id="obname" maxlength="20" placeholder="השם שלכם" value="${esc(S.name)}" autocomplete="given-name">
   <div class="obfoot"><button class="cta press" id="ob2b" style="margin:0">יאללה, מתחילים</button><button class="skip" id="obskip">דלגו</button></div></div>`;
  o.classList.add('on');
- const show=n=>{['#ob0','#ob1','#ob2'].forEach((id,k)=>{const e=$(id);e.classList.toggle('hide',k<n);e.classList.toggle('next',k>n)});step=n};
- $('#ob0b').onclick=()=>show(1);
- o.querySelectorAll('.lic').forEach(b=>b.onclick=()=>{lic=b.dataset.l;o.querySelectorAll('.lic').forEach(x=>{const on=x.dataset.l==lic;x.classList.toggle('on',on);x.querySelector('.rd').innerHTML=on?I.check:''})});
- $('#ob1b').onclick=()=>{if(!lic)return toast('בחרו סוג רישיון');show(2)};
+ const show=n=>{['#ob1','#ob2'].forEach((id,k)=>{const e=$(id);e.classList.toggle('hide',k<n);e.classList.toggle('next',k>n)});step=n};
+  o.querySelectorAll('.lic').forEach(b=>b.onclick=()=>{lic=b.dataset.l;o.querySelectorAll('.lic').forEach(x=>{const on=x.dataset.l==lic;x.classList.toggle('on',on);x.querySelector('.rd').innerHTML=on?I.check:''})});
+ $('#ob1b').onclick=()=>{if(!lic)return toast('בחרו סוג רישיון');show(1)};
  const end=()=>{S.name=$('#obname').value.trim().slice(0,20);S.lic=lic||'B';save();o.classList.remove('on');go('home')};
  $('#ob2b').onclick=end;$('#obskip').onclick=()=>{$('#obname').value='';end()};
  $('#obname').addEventListener('keydown',e=>{if(e.key=='Enter')end()})}

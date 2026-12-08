@@ -1,5 +1,5 @@
 // אור ירוק – עבודה גם בלי אינטרנט
-const V='oryarok-v4';
+const V='oryarok-v5';
 const CORE=['./','index.html','data.json','logo.webp','icon-192.png','apple-touch-icon.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
